@@ -2,13 +2,13 @@ export interface ExportReportRow {
   student: string;
   email: string;
   attendanceMinutes: number;
-  overall: number;
-  attention: number;
-  screenFocus: number;
-  voice: number;
-  speakingMinutes: number;
-  turns: number;
-  words: number;
+  overall: number | null;
+  attention: number | null;
+  screenFocus: number | null;
+  voice: number | null;
+  speakingMinutes: number | null;
+  turns: number | null;
+  words: number | null;
   nudges: number;
   alerts: number;
   overrides: number;
@@ -29,7 +29,7 @@ function download(blob: Blob, fileName: string) {
 }
 
 export function exportReportCsv(rows: ExportReportRow[], fileName: string) {
-  const escape = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
+  const escape = (value: string | number | null) => `"${String(value ?? "Unavailable").replace(/"/g, '""')}"`;
   const csv = [columns.map(([, label]) => escape(label)).join(","), ...rows.map((row) => columns.map(([key]) => escape(row[key])).join(","))].join("\n");
   download(new Blob([csv], { type: "text/csv;charset=utf-8" }), `${fileName}.csv`);
 }
@@ -40,6 +40,6 @@ export async function exportReportPdf(title: string, subtitle: string, rows: Exp
   document.setTextColor(29, 78, 216); document.setFontSize(18); document.text("FULAFIA Online Class", 14, 16);
   document.setTextColor(20, 30, 50); document.setFontSize(14); document.text(title, 14, 25);
   document.setTextColor(90, 100, 115); document.setFontSize(9); document.text(subtitle, 14, 32);
-  autoTableModule.default(document, { startY: 38, head: [columns.map(([, label]) => label)], body: rows.map((row) => columns.map(([key]) => row[key])), styles: { fontSize: 7 }, headStyles: { fillColor: [29, 78, 216] } });
+  autoTableModule.default(document, { startY: 38, head: [columns.map(([, label]) => label)], body: rows.map((row) => columns.map(([key]) => row[key] ?? "Unavailable")), styles: { fontSize: 7 }, headStyles: { fillColor: [29, 78, 216] } });
   document.save(`${fileName}.pdf`);
 }

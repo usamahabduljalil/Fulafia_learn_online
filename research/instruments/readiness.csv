@@ -1,0 +1,20 @@
+case_id,area,scenario,required_evidence,status
+R01,Release,Matching commit and frontend database Edge versions,Commit and deployment identifiers,not_run
+R02,Auth,Student registration verified email reset expiry and teacher invite,Redacted run log,not_run
+R03,Enrollment,Public invite approval duplicate pending rejection unenroll,Role-specific assertions,not_run
+R04,Face,Genuine impostor low light camera denial three failures override,Approved attempt log,not_run
+R05,Media,Teacher and two students on separate remote devices hear and see each other,Consented facilitator checklist no recording,not_run
+R06,Media,Screen share device switch reconnect navigation cleanup,Participant checklist and console log,not_run
+R07,Chat,Persistence authorization and reconnection,Message count and role assertions,not_run
+R08,Coursework,Private upload download deadline resubmission grading feedback,RLS and browser evidence,not_run
+R09,Attendance,Timed join leave rejoin abrupt loss and session end,Independent clock reconciliation,not_run
+R10,Signals,Available zero unavailable tab hidden camera muted noise poor light,Numeric fixture comparison,not_run
+R11,Models,Cold model load failure absent WebGPU and worker timeout,Fallback log,not_run
+R12,Feedback,Enabled nudge 60s teacher alert 120s face absent 90s cooldown,Timestamped issued and seen events,not_run
+R13,Feedback,Shadow triggers without actual nudge or alert,Database and UI assertions,not_run
+R14,Reports,Named PDF CSV summary and pseudonymous JSON agreement,Secured query reconciliation,not_run
+R15,Privacy,No raw image audio or transcript engagement upload persistence,Redacted network and database inspection,not_run
+R16,Authorization,Teacher active pending unrelated anonymous identities every policy,Disposable full-service integration suite,not_run
+R17,Retention,Raw metric purge summaries biometric reset deletion,Disposable service-role run log,not_run
+R18,Upgrade,Legacy URL status and account backfills preserve records,Legacy fixture before-after comparison,not_run
+R19,Study,Consent approval training clock sync material allocation freeze,Investigator sign-off,not_run
