@@ -1,0 +1,1 @@
+fixture_id,public_source_url,licence,sha256,reference_file,duration_seconds,reference_speech_seconds,predicted_speech_seconds,tp,tn,fp,fn,reference_words,word_errors,model_hash,device,notes

@@ -47,7 +47,7 @@ export async function loadFaceApi() {
         faceapi.nets.faceRecognitionNet.loadFromUri(FACE_API_MODEL_URL),
       ]);
       return faceapi;
-    });
+    }).catch((error: unknown) => { faceApiPromise = null; throw error; });
   }
   return faceApiPromise;
 }
@@ -55,6 +55,10 @@ export async function loadFaceApi() {
 function getFaceWorker() {
   if (!faceWorker) {
     faceWorker = new Worker(new URL("../workers/face.worker.ts", import.meta.url), { type: "module" });
+    faceWorker.onerror = () => {
+      for (const pending of faceRequests.values()) pending.reject(new Error("Face model worker failed"));
+      faceRequests.clear(); faceWorker?.terminate(); faceWorker = null;
+    };
     faceWorker.onmessage = (event: MessageEvent<FaceWorkerResult & { id: number; error?: string }>) => {
       const request = faceRequests.get(event.data.id);
       if (!request) return;
@@ -83,7 +87,8 @@ async function analyzeFrame(video: HTMLVideoElement) {
     throw new Error("The camera frame was not ready. Keep the camera open and try again.");
   }
   return new Promise<FaceWorkerResult>((resolve, reject) => {
-    faceRequests.set(id, { resolve, reject });
+    const timeout = setTimeout(() => { faceRequests.delete(id); reject(new Error("Face analysis timed out")); }, 15000);
+    faceRequests.set(id, { resolve: value => { clearTimeout(timeout); resolve(value); }, reject: error => { clearTimeout(timeout); reject(error); } });
     getFaceWorker().postMessage({ id, image }, [image]);
   });
 }

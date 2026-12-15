@@ -1,0 +1,12 @@
+BEGIN;
+SELECT plan(8);
+SELECT is((SELECT status::text FROM public.class_sessions WHERE id='92000000-0000-0000-0000-000000000001'),'active','Legacy active status preserved during enum conversion');
+SELECT ok((SELECT livekit_room_name IS NOT NULL FROM public.class_sessions WHERE id='92000000-0000-0000-0000-000000000001'),'Legacy room name backfilled');
+SELECT is((SELECT storage_path FROM public.class_resources WHERE title='Legacy PDF'),'legacy/file.pdf','Legacy resource URL converted to object path');
+SELECT is((SELECT storage_path FROM public.assignment_submissions WHERE assignment_id='93000000-0000-0000-0000-000000000001'),'legacy/work.pdf','Legacy submission URL converted to object path');
+SELECT is((SELECT grade FROM public.assignment_submissions WHERE assignment_id='93000000-0000-0000-0000-000000000001'),75,'Existing grade preserved');
+SELECT is((SELECT submission_text FROM public.assignment_submissions WHERE assignment_id='93000000-0000-0000-0000-000000000001'),'Synthetic preserved text','Existing submission text preserved');
+SELECT is((SELECT status::text FROM public.class_enrollments WHERE class_id='91000000-0000-0000-0000-000000000001'),'active','Existing enrollment stays active');
+SELECT is((SELECT count(*)::int FROM storage.buckets WHERE public),0,'Resource and submission buckets private after upgrade');
+SELECT * FROM finish();
+ROLLBACK;

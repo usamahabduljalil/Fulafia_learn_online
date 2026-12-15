@@ -124,7 +124,7 @@ function ClassroomView({ session, verificationMethod }: { session: SessionContex
   const end = async () => {
     if (!window.confirm("End this session for everyone and generate reports?")) return;
     setEnding(true);
-    const { error } = await supabase.functions.invoke("finalize-session-report", { body: { session_id: session.id } });
+    const { error } = await supabase.functions.invoke("finalize-session-report", { body: { session_id: session.id, end_session: true } });
     setEnding(false);
     if (error) { toast({ title: "Unable to end session", description: error.message, variant: "destructive" }); return; }
     await room.disconnect(); navigate(`/analytics/${session.id}`);

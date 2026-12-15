@@ -4,8 +4,9 @@ let transcriberPromise: Promise<AutomaticSpeechRecognitionPipeline> | null = nul
 
 async function getTranscriber() {
   if (!transcriberPromise) {
+    if (!("gpu" in navigator)) throw new Error("WebGPU unavailable; audio-energy tracking remains active without transcription.");
     transcriberPromise = pipeline("automatic-speech-recognition", "Xenova/whisper-tiny.en", {
-      device: "gpu" in navigator ? "webgpu" : "wasm",
+      device: "webgpu",
       dtype: "q8",
     }) as Promise<AutomaticSpeechRecognitionPipeline>;
   }

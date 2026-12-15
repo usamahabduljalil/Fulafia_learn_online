@@ -1,0 +1,1 @@
+run_id,app_commit,deployment_id,supabase_project,livekit_region,os,browser_version,cpu,ram_gb,camera,microphone,network,mediapipe_model_hash,faceapi_model_hash,whisper_model_hash,webgpu_available,fallback,consent_version,approval_reference,recorded_utc
